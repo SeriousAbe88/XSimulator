@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Tuits</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #60412b;
+        }
+        h1 {
+            color: black;
+            text-align: center;
+        }
+
+        .strong {
+            color:#3c455c;
+        }
+        .contenedor-post {
+            margin-bottom: 20px;
+        }
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            resize: vertical;
+            min-height: 80px;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+        button {
+            background-color: #3c455c;
+            color: black;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover {
+            background-color: #9aacb8;
+        }
+        button:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+        }
+        #lista-post {
+            margin-top: 20px;
+        }
+        .post {
+            background-color: #dde2e3;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            position: relative;
+        }
+        .eliminar {
+            position: absolute;
+            right: 15px;
+            top: 15px;
+            background-color: #ff4d4d;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 42px;
+            height: 43px;
+            cursor: pointer;
+            font-size: 25px;
+            line-height: 20px;
+            text-align: center;
+        }
+        .eliminar:hover {
+            background-color: #e60000;
+        }
+        .contador-caracteres {
+            text-align: right;
+            margin-bottom: 10px;
+            color: #657786;
+            font-size: 14px;
+        }
+        .contador-caracteres.alerta {
+            color: #e0245e;
+        }
+    </style>
+</head>
+<body>
+    <h1>Simulador de <strong class="strong">X</strong></h1>
+    
+    <div class="contenedor-post">
+        <textarea id="nuevo-post" placeholder="¿En qué estás pensando?" maxlength="280"></textarea>
+        <div id="contador" class="contador-caracteres">280/280</div>
+        <button id="publicar" disabled>Publicar</button>
+    </div>
+    
+    <div id="lista-post">
+        <!-- Los posts aparecerán aquí -->
+    </div>
+
+    <script src="simulador.js"></script>
+</body>
+</html>
